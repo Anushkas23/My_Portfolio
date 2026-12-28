@@ -23,8 +23,8 @@ export type EducationEntry = {
 export type ProjectEntry = {
   title: string;
   timeframe: string;
-  teamSize: string;
-  mentor: string;
+  teamSize?: string;
+  mentor?: string;
   summary: string;
   bullets: string[];
   stack: string[];
@@ -70,7 +70,7 @@ export const portfolio = {
   ],
   metrics: [
     { label: "Current CGPA", value: 8.3, suffix: " / 10" },
-    { label: "Projects shipped", value: 2, suffix: "+" },
+    { label: "Projects shipped", value: 3, suffix: "+" },
     { label: "Internship role", value: 1 },
     { label: "Core tools in rotation", value: 8, suffix: "+" }
   ] satisfies PortfolioMetric[],
@@ -139,6 +139,19 @@ export const portfolio = {
     }
   ] satisfies EducationEntry[],
   projects: [
+    {
+      title: "Meetly",
+      timeframe: "December 2026",
+      summary: "A one-to-one video calling app. Create a room, share an invite link, and join the call in a browser.",
+      bullets: [
+        "Connected callers with WebRTC and used Socket.IO to exchange connection details.",
+        "Added microphone and camera controls, live chat, and recovery after brief disconnections.",
+        "Stored meeting details, participant records, and chat history in MongoDB."
+      ],
+      stack: ["React", "WebRTC", "Socket.IO", "Node.js", "Express", "MongoDB"],
+      href: "https://meetly-0mn0.onrender.com",
+      ctaLabel: "Try Meetly"
+    },
     {
       title: "E-commerce Web Application",
       timeframe: "November 12, 2025 - November 22, 2025",

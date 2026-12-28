@@ -304,10 +304,10 @@ export function PortfolioPage() {
           <SectionHeading
             eyebrow="Projects"
             title="Selected work built from hands-on practice."
-            description="These projects show the themes I am leaning into right now: responsive UI, practical frontend structure, and purposeful user flows."
+            description="Explore a video calling app, an online storefront, and a safety tracker."
           />
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-2 lg:[&>*:first-child]:col-span-2">
             {portfolio.projects.map((project) => (
               <ProjectCard key={project.title} project={project} />
             ))}
@@ -489,14 +489,16 @@ function ProjectCard({ project }: { project: ProjectEntry }) {
               {project.title}
             </h3>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="outline" className="border-slate-200 bg-white">
-              Team size {project.teamSize}
-            </Badge>
-            <Badge variant="outline" className="border-slate-200 bg-white">
-              Mentor: {project.mentor}
-            </Badge>
-          </div>
+          {(project.teamSize || project.mentor) && (
+            <div className="flex flex-wrap gap-2">
+              {project.teamSize && <Badge variant="outline" className="border-slate-200 bg-white">
+                Team size {project.teamSize}
+              </Badge>}
+              {project.mentor && <Badge variant="outline" className="border-slate-200 bg-white">
+                Mentor: {project.mentor}
+              </Badge>}
+            </div>
+          )}
         </div>
 
         <p className="text-sm leading-7 text-muted-foreground">{project.summary}</p>
